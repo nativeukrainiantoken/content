@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Native Ukrainian Token — Національний токен єдності</title>
+  <meta name="description" content="Native Ukrainian Token — інструмент національної консолідації, глибокої дискусії та економічних експериментів. Кожен українець отримує безкоштовний токен.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #121519;
+      --bg-soft: #191d22;
+      --bg-card: #1c2128;
+      --yellow: #FCD446;
+      --gold: #E2A42C;
+      --pale: #FBE89C;
+      --text: #F5F1E6;
+      --muted: #B8B2A3;
+      --line: rgba(252, 212, 70, 0.18);
+      --radius: 18px;
+      --text-body: #D9D4C8;
+      --surface-alt: #181c22;
+      --surface-grad-a: #1e232b;
+      --surface-grad-b: #181c22;
+      --header-bg: rgba(18, 21, 25, 0.72);
+      --shadow: rgba(0,0,0,0.25);
+    }
+
+    [data-theme="light"] {
+      --bg: #F6F1E3;
+      --bg-soft: #EFE6C8;
+      --bg-card: #FFFDF8;
+      --yellow: #C98900;
+      --gold: #A86D00;
+      --pale: #7A5200;
+      --text: #121519;
+      --muted: #4E5661;
+      --line: rgba(18, 21, 25, 0.14);
+      --text-body: #2C3138;
+      --surface-alt: #FBF6E8;
+      --surface-grad-a: #FFFDF8;
+      --surface-grad-b: #F3EAD2;
+      --header-bg: rgba(246, 241, 227, 0.88);
+      --shadow: rgba(18, 21, 25, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* Subtle background texture */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background:
+        radial-gradient(ellipse 900px 500px at 15% -10%, rgba(252, 212, 70, 0.13), transparent 70%),
+        radial-gradient(ellipse 700px 500px at 85% 20%, rgba(226, 164, 44, 0.10), transparent 70%),
+        radial-gradient(ellipse 600px 600px at 50% 100%, rgba(252, 212, 70, 0.06), transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      width: min(1160px, calc(100% - 48px));
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Header */
+    header {
+      padding: 28px 0;
+      position: relative;
+      z-index: 2;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+      color: var(--text);
+    }
+    .brand-mark {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--yellow), var(--gold));
+      display: grid;
+      place-items: center;
+      color: #121519;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: 18px;
+      letter-spacing: -0.02em;
+      flex-shrink: 0;
+    }
+    .brand-name {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 15px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      line-height: 1.2;
+    }
+    .brand-name span {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: 0.12em;
+      margin-top: 3px;
+      font-family: 'Inter', sans-serif;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      padding: 10px 14px;
+      border-radius: 10px;
+      transition: color 0.2s, background 0.2s;
+    }
+    .nav-links a:hover {
+      color: var(--yellow);
+      background: rgba(252, 212, 70, 0.06);
+    }
+    .nav-links .pill {
+      color: #121519;
+      background: var(--yellow);
+      font-weight: 600;
+      margin-left: 6px;
+    }
+    .nav-links .pill:hover {
+      background: var(--pale);
+      color: #121519;
+    }
+
+    /* Theme toggle */
+    .theme-toggle {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      border: 1px solid rgba(251, 232, 156, 0.28);
+      background: rgba(252, 212, 70, 0.06);
+      color: var(--yellow);
+      display: inline-grid;
+      place-items: center;
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s, transform 0.15s;
+      margin-left: 4px;
+      padding: 0;
+    }
+    .theme-toggle:hover {
+      background: rgba(252, 212, 70, 0.12);
+      border-color: rgba(252, 212, 70, 0.5);
+      transform: translateY(-1px);
+    }
+    .theme-toggle svg { width: 20px; height: 20px; display: block; }
+    .theme-toggle .icon-sun { display: none; }
+    .theme-toggle .icon-moon { display: block; }
+    [data-theme="light"] .theme-toggle .icon-sun { display: block; }
+    [data-theme="light"] .theme-toggle .icon-moon { display: none; }
+    [data-theme="light"] .theme-toggle {
+      border-color: rgba(18, 21, 25, 0.18);
+      background: rgba(18, 21, 25, 0.04);
+      color: var(--gold);
+    }
+    [data-theme="light"] .about-card,
+    [data-theme="light"] .step,
+    [data-theme="light"] .socials-box,
+    [data-theme="light"] .wallets-card {
+      border-color: rgba(18, 21, 25, 0.10);
+    }
+    [data-theme="light"] .about-card,
+    [data-theme="light"] .step {
+      background: var(--bg-card);
+    }
+    [data-theme="light"] .wallet-list li {
+      background: rgba(18,21,25,0.025);
+      border-color: rgba(18,21,25,0.08);
+    }
+    [data-theme="light"] .social-link {
+      border-color: rgba(18,21,25,0.16);
+      background: rgba(18,21,25,0.02);
+    }
+    [data-theme="light"] .social-link:hover {
+      background: rgba(201, 137, 0, 0.08);
+      border-color: rgba(168, 109, 0, 0.35);
+    }
+    [data-theme="light"] footer {
+      border-top-color: rgba(18,21,25,0.1);
+    }
+    [data-theme="light"] .divider {
+      background: linear-gradient(90deg, transparent, rgba(18,21,25,0.18), transparent);
+    }
+    [data-theme="light"] .stat-card::before {
+      background: radial-gradient(circle at 30% 30%, rgba(201, 137, 0, 0.18), rgba(168, 109, 0, 0.04) 60%, transparent 70%);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 56px 0 40px;
+      position: relative;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 40px;
+      align-items: end;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--pale);
+      margin-bottom: 28px;
+      font-family: 'Inter', sans-serif;
+    }
+    .eyebrow::before {
+      content: '';
+      width: 32px;
+      height: 2px;
+      background: linear-gradient(90deg, var(--yellow), var(--gold));
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+    h1 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(40px, 6.2vw, 78px);
+      line-height: 0.98;
+      font-weight: 900;
+      margin: 0 0 28px;
+      letter-spacing: -0.03em;
+      max-width: 760px;
+    }
+    h1 .accent {
+      color: var(--yellow);
+      position: relative;
+    }
+    .hero-lead {
+      font-size: 18px;
+      line-height: 1.75;
+      color: var(--text-body);
+      max-width: 640px;
+      margin: 0 0 36px;
+    }
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 16px 28px;
+      border-radius: 12px;
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.15s, box-shadow 0.2s, background 0.2s;
+      cursor: pointer;
+      border: none;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary {
+      background: var(--yellow);
+      color: #121519;
+      box-shadow: 0 8px 28px rgba(252, 212, 70, 0.22);
+    }
+    .btn-primary:hover {
+      background: var(--pale);
+      box-shadow: 0 10px 32px rgba(252, 212, 70, 0.30);
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid rgba(251, 232, 156, 0.35);
+    }
+    .btn-outline:hover {
+      border-color: var(--yellow);
+      background: rgba(252, 212, 70, 0.06);
+    }
+    .btn svg { width: 18px; height: 18px; flex-shrink: 0; }
+
+    /* Big number block */
+    .stat-card {
+      background: linear-gradient(180deg, var(--surface-grad-a), var(--surface-grad-b));
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      padding: 40px 36px 36px;
+      position: relative;
+      overflow: hidden;
+      min-height: 340px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      box-shadow: 0 20px 60px var(--shadow);
+    }
+    .stat-card::before {
+      content: '';
+      position: absolute;
+      top: -120px;
+      right: -80px;
+      width: 320px;
+      height: 320px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, rgba(252, 212, 70, 0.35), rgba(226, 164, 44, 0.05) 60%, transparent 70%);
+      filter: blur(2px);
+    }
+    .stat-card::after {
+      content: '';
+      position: absolute;
+      top: 28px;
+      right: 28px;
+      width: 140px;
+      height: 140px;
+      border: 1px solid rgba(252, 212, 70, 0.20);
+      border-radius: 50%;
+    }
+    .stat-label {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--pale);
+      margin-bottom: 18px;
+      position: relative;
+    }
+    .stat-number {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(34px, 3.8vw, 58px);
+      font-weight: 900;
+      line-height: 0.95;
+      letter-spacing: -0.03em;
+      color: var(--yellow);
+      margin: 0 0 20px;
+      position: relative;
+      word-break: break-word;
+    }
+    .stat-number .dots {
+      color: var(--gold);
+    }
+    .stat-caption {
+      font-size: 16px;
+      color: var(--text-body);
+      margin: 0;
+      max-width: 340px;
+      line-height: 1.7;
+      position: relative;
+    }
+    .stat-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 24px;
+      padding: 10px 14px;
+      background: rgba(252, 212, 70, 0.08);
+      border: 1px solid rgba(252, 212, 70, 0.18);
+      border-radius: 10px;
+      font-size: 13px;
+      color: var(--pale);
+      font-weight: 500;
+      width: fit-content;
+      position: relative;
+    }
+    .stat-badge .dot {
+      width: 7px;
+      height: 7px;
+      background: var(--yellow);
+      border-radius: 50%;
+      box-shadow: 0 0 0 4px rgba(252, 212, 70, 0.12);
+    }
+
+    /* Divider */
+    .divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(252, 212, 70, 0.28), transparent);
+      margin: 10px 0 0;
+    }
+
+    /* Sections */
+    section {
+      padding: 72px 0;
+      position: relative;
+    }
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 18px;
+      font-family: 'Montserrat', sans-serif;
+    }
+    .section-label::before {
+      content: '';
+      width: 24px;
+      height: 2px;
+      background: var(--gold);
+      border-radius: 2px;
+    }
+    h2 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(30px, 4.2vw, 52px);
+      line-height: 1.1;
+      font-weight: 800;
+      margin: 0 0 24px;
+      letter-spacing: -0.02em;
+      max-width: 760px;
+    }
+    .section-lead {
+      font-size: 18px;
+      color: var(--text-body);
+      max-width: 700px;
+      margin: 0 0 20px;
+      line-height: 1.8;
+    }
+
+    /* About */
+    .about-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 28px;
+      margin-top: 44px;
+    }
+    .about-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: var(--radius);
+      padding: 32px 30px;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .about-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(252, 212, 70, 0.22);
+    }
+    .about-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: rgba(252, 212, 70, 0.1);
+      border: 1px solid rgba(252, 212, 70, 0.18);
+      display: grid;
+      place-items: center;
+      margin-bottom: 22px;
+      color: var(--yellow);
+    }
+    .about-icon svg { width: 24px; height: 24px; }
+    .about-card h3 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      margin: 0 0 12px;
+      letter-spacing: -0.01em;
+    }
+    .about-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.75;
+    }
+
+    /* Manifesto band */
+    .manifesto {
+      padding: 28px 0 10px;
+    }
+    .manifesto-box {
+      background: linear-gradient(135deg, rgba(252, 212, 70, 0.10), rgba(226, 164, 44, 0.04));
+      border: 1px solid rgba(252, 212, 70, 0.22);
+      border-radius: 24px;
+      padding: 44px 40px;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+    .manifesto-mark {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 72px;
+      line-height: 0.8;
+      font-weight: 900;
+      color: var(--yellow);
+      opacity: 0.9;
+    }
+    .manifesto-text {
+      font-size: clamp(20px, 2.6vw, 30px);
+      line-height: 1.6;
+      color: var(--text);
+      margin: 0;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      max-width: 920px;
+    }
+    .manifesto-text em {
+      color: var(--yellow);
+      font-style: normal;
+    }
+
+    /* Claim section */
+    .claim {
+      padding-top: 56px;
+    }
+    .claim-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+      gap: 32px;
+      align-items: stretch;
+      margin-top: 40px;
+    }
+    .claim-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .step {
+      display: flex;
+      gap: 18px;
+      padding: 22px 22px;
+      background: var(--bg-card);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 16px;
+      align-items: flex-start;
+    }
+    .step-num {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: rgba(252, 212, 70, 0.12);
+      border: 1px solid rgba(252, 212, 70, 0.25);
+      color: var(--yellow);
+      display: grid;
+      place-items: center;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+    .step h3 {
+      margin: 0 0 6px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 17px;
+      font-weight: 700;
+    }
+    .step p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.7;
+    }
+    .step a {
+      color: var(--pale);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .step a:hover { color: var(--yellow); }
+
+    .wallets-card {
+      background: linear-gradient(180deg, var(--surface-grad-a), var(--surface-grad-b));
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 34px 30px;
+    }
+    .wallets-card h3 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 22px;
+      font-weight: 800;
+      margin: 0 0 10px;
+    }
+    .wallets-card > p {
+      color: var(--muted);
+      margin: 0 0 24px;
+      font-size: 15px;
+      line-height: 1.7;
+    }
+    .wallet-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .wallet-list li {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 16px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.05);
+      border-radius: 12px;
+      flex-wrap: wrap;
+    }
+    .wallet-name {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 600;
+      font-size: 15px;
+      color: var(--text);
+    }
+    .wallet-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: rgba(252, 212, 70, 0.12);
+      color: var(--yellow);
+      display: grid;
+      place-items: center;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+    .wallet-tag {
+      font-size: 12px;
+      color: var(--muted);
+      padding: 5px 10px;
+      background: rgba(255,255,255,0.04);
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+    .wallet-note {
+      margin-top: 22px;
+      padding: 16px 18px;
+      background: rgba(252, 212, 70, 0.06);
+      border-left: 3px solid var(--gold);
+      border-radius: 0 10px 10px 0;
+      font-size: 14px;
+      color: var(--text-body);
+      line-height: 1.7;
+    }
+    .wallet-note strong { color: var(--pale); }
+
+    .claim-cta {
+      margin-top: 28px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+    .claim-cta p {
+      margin: 0 0 16px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .tg-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 22px;
+      background: transparent;
+      border: 1px solid rgba(252, 212, 70, 0.45);
+      color: var(--yellow);
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 15px;
+      transition: all 0.2s;
+    }
+    .tg-btn:hover {
+      background: rgba(252, 212, 70, 0.1);
+      transform: translateY(-1px);
+    }
+    .tg-btn svg { width: 20px; height: 20px; }
+
+    /* Socials */
+    .socials {
+      padding: 40px 0 72px;
+    }
+    .socials-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+      padding: 34px 36px;
+      background: var(--surface-alt);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      flex-wrap: wrap;
+    }
+    .socials-box h2 {
+      font-size: clamp(24px, 3vw, 34px);
+      margin: 0 0 8px;
+      max-width: none;
+    }
+    .socials-box p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+    .social-links {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .social-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 22px;
+      border-radius: 14px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 15px;
+      border: 1px solid rgba(252, 212, 70, 0.25);
+      color: var(--text);
+      background: rgba(252, 212, 70, 0.04);
+      transition: all 0.2s;
+      min-width: 220px;
+    }
+    .social-link:hover {
+      background: rgba(252, 212, 70, 0.10);
+      border-color: rgba(252, 212, 70, 0.5);
+      transform: translateY(-2px);
+    }
+    .social-link .icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: rgba(252, 212, 70, 0.12);
+      color: var(--yellow);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .social-link .icon svg { width: 20px; height: 20px; }
+    .social-link .label small {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 500;
+      margin-top: 2px;
+    }
+
+    /* Footer */
+    footer {
+      padding: 32px 0 44px;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      position: relative;
+      z-index: 1;
+    }
+    .footer-inner {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .footer-brand {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 16px;
+      margin-bottom: 8px;
+    }
+    .footer-brand span { color: var(--yellow); }
+    .footer-left p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      max-width: 520px;
+      line-height: 1.7;
+    }
+    .footer-right {
+      text-align: right;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.8;
+    }
+    .footer-right a {
+      color: var(--pale);
+      text-decoration: none;
+    }
+    .footer-right a:hover { color: var(--yellow); }
+
+    /* Responsive */
+    @media (max-width: 980px) {
+      .hero-grid,
+      .about-grid,
+      .claim-grid {
+        grid-template-columns: 1fr;
+      }
+      .stat-card { min-height: 280px; }
+      .hero { padding-top: 32px; }
+    }
+    @media (max-width: 680px) {
+      .container { width: min(1160px, calc(100% - 40px)); }
+      .manifesto-box {
+        grid-template-columns: 1fr;
+        gap: 10px;
+        padding: 32px 26px;
+      }
+      .manifesto-mark { font-size: 56px; }
+      .socials-box { padding: 28px 24px; }
+      .social-link { width: 100%; min-width: 0; }
+      .footer-right { text-align: left; }
+      .nav-links a.hide-mobile { display: none; }
+      .stat-card { padding: 32px 26px; }
+      .wallets-card { padding: 28px 22px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#top" aria-label="Native Ukrainian Token">
+        <div class="brand-mark">NU</div>
+        <div class="brand-name">
+          Native Ukrainian Token
+          <span>Національний токен єдності</span>
+        </div>
+      </a>
+      <nav class="nav-links" aria-label="Головна навігація">
+        <a class="hide-mobile" href="#about">Суть</a>
+        <a class="hide-mobile" href="#claim">Як отримати</a>
+        <a href="https://x.com/NativeUAH" target="_blank" rel="noopener noreferrer">X / Twitter</a>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Перемкнути тему" aria-pressed="false" title="Перемкнути тему">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.7"/><path d="M12 2.5v2.5M12 19v2.5M4.22 4.22l1.77 1.77M17.01 17.01l1.77 1.77M2.5 12H5M19 12h2.5M4.22 19.78l1.77-1.77M17.01 6.99l1.77-1.77" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <a class="pill" href="#claim">Отримати токен</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">Побудовано на Solana</div>
+          <h1>Native <span class="accent">Ukrainian</span> Token</h1>
+          <p class="hero-lead">
+            Нативний український токен — інструмент національної консолідації, глибокої дискусії
+            та економічних експериментів. Токен, який належить кожному українцю.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#claim">
+              Отримати свій токен
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-5 5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a class="btn btn-outline" href="#about">Дізнатися більше</a>
+          </div>
+        </div>
+
+        <div class="stat-card" aria-label="Ключове число токена">
+          <div class="stat-label">Нас:</div>
+          <p class="stat-number">52<span class="dots">.</span>000<span class="dots">.</span>000</p>
+          <p class="stat-caption">
+            Символ 52 мільйонів українців — у країні та по всьому світу. Кожен голос має вагу.
+          </p>
+          <div class="stat-badge"><span class="dot"></span>Один народ. Один токен.</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="container"><div class="divider"></div></div>
+
+    <!-- MANIFESTO -->
+    <section class="manifesto" aria-label="Маніфест">
+      <div class="container">
+        <div class="manifesto-box">
+          <div class="manifesto-mark">“</div>
+          <p class="manifesto-text">
+            Кожен українець отримує <em>безкоштовний токен</em>, забезпечений економічним потенціалом
+            і талантом жителів нашої країни.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <div class="container">
+        <div class="section-label">Суть проєкту</div>
+        <h2>Більше, ніж токен. <span style="color: var(--yellow);">Спільна основа.</span></h2>
+        <p class="section-lead">
+          Ми випустили нативний український токен як інструмент національної консолідації,
+          глибокої дискусії та економічних експериментів. Це простий і прозорий спосіб об'єднати
+          людей навколо спільних ідей та дій.
+        </p>
+
+        <div class="about-grid">
+          <div class="about-card">
+            <div class="about-icon">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="9" cy="7" r="4" stroke="currentColor" stroke-width="1.7"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            </div>
+            <h3>Національна консолідація</h3>
+            <p>Токен створює спільний простір для українців у всьому світі — точку дотику, яка не залежить від кордонів, платформ чи обставин.</p>
+          </div>
+
+          <div class="about-card">
+            <div class="about-icon">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <h3>Глибока дискусія</h3>
+            <p>Ми віримо в силу розмови. Токен — привід і механізм для чесного діалогу про майбутнє, цінності та рішення, які нас формують.</p>
+          </div>
+
+          <div class="about-card">
+            <div class="about-icon">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 3v18h18" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="m7 16 4-6 4 3 5-8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <h3>Економічні експерименти</h3>
+            <p>Відкритий простір для нових економічних моделей, ініціатив та спільних проєктів, де участь кожного має реальне значення.</p>
+          </div>
+
+          <div class="about-card">
+            <div class="about-icon">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 22s8-3 8-10V7l-8-4-8 4v5c0 7 8 10 8 10Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="m9 12 2 2 4-5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <h3>Забезпечений талантом</h3>
+            <p>Цінність токена — у людях. Він забезпечений економічним потенціалом, енергією та талантом українців, де б вони не були.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="container"><div class="divider"></div></div>
+
+    <!-- CLAIM -->
+    <section class="claim" id="claim">
+      <div class="container">
+        <div class="section-label">Отримати токен</div>
+        <h2>Ваш токен чекає. <span style="color: var(--yellow);">Це просто.</span></h2>
+        <p class="section-lead">
+          Кожен українець може отримати свій Native Ukrainian Token безкоштовно.
+          Потрібен лише Solana-гаманець і кілька хвилин.
+        </p>
+
+        <div class="claim-grid">
+          <div class="claim-steps">
+            <div class="step">
+              <div class="step-num">1</div>
+              <div>
+                <h3>Створіть Solana-гаманець</h3>
+                <p>Встановіть один із гаманців, що підтримують мережу Solana (список праворуч). Створення займає 1–2 хвилини і є безкоштовним.</p>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-num">2</div>
+              <div>
+                <h3>Скопіюйте адресу гаманця</h3>
+                <p>У гаманці натисніть «Receive» / «Отримати» та скопіюйте свою публічну адресу (це довгий рядок символів). Це безпечно — адреса потрібна лише для отримання токена.</p>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-num">3</div>
+              <div>
+                <h3>Надішліть нам адресу</h3>
+                <p>Надішліть адресу свого гаманця в Telegram <a href="https://t.me/NativeUkrainiantoken" target="_blank" rel="noopener noreferrer">@NativeUkrainiantoken</a> або напишіть нам у X <a href="https://x.com/NativeUAH" target="_blank" rel="noopener noreferrer">@NativeUAH</a>. Ми надішлемо ваш токен.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="wallets-card">
+            <h3>Гаманці, що підтримують Solana</h3>
+            <p>Обирайте будь-який зручний. Усі перелічені гаманці безкоштовні та підтримують токени в мережі Solana.</p>
+            <ul class="wallet-list">
+              <li>
+                <div class="wallet-name"><span class="wallet-icon">P</span>Phantom</div>
+                <span class="wallet-tag">iOS · Android · Браузер</span>
+              </li>
+              <li>
+                <div class="wallet-name"><span class="wallet-icon">S</span>Solflare</div>
+                <span class="wallet-tag">iOS · Android · Web</span>
+              </li>
+              <li>
+                <div class="wallet-name"><span class="wallet-icon">B</span>Backpack</div>
+                <span class="wallet-tag">iOS · Android · Браузер</span>
+              </li>
+              <li>
+                <div class="wallet-name"><span class="wallet-icon">T</span>Trust Wallet</div>
+                <span class="wallet-tag">iOS · Android</span>
+              </li>
+              <li>
+                <div class="wallet-name"><span class="wallet-icon">J</span>Jupiter Wallet</div>
+                <span class="wallet-tag">Мобільний</span>
+              </li>
+            </ul>
+            <div class="wallet-note">
+              <strong>Порада:</strong> ніколи не діліться seed-фразою (секретною фразою відновлення) з кимось. Для отримання токена потрібна лише <strong>публічна адреса</strong> гаманця.
+            </div>
+
+            <div class="claim-cta">
+              <p>Готові? Надішліть адресу свого гаманця:</p>
+              <a class="tg-btn" href="https://t.me/CEONativeUkrainianToken" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 2 2.9 9.3c-1.3.5-1.3 1.3-.2 1.6l4.9 1.5 1.9 5.8c.2.6.1.9.9.9.6 0 .9-.3 1.3-.7l2.4-2.3 4.9 3.6c.9.5 1.5.2 1.8-.8L23.7 3.5c.3-1.2-.5-1.8-1.7-1.5ZM8.5 12.1l11.3-7.1c.6-.3 1.1-.2.7.2l-9.4 8.5-.4 4.2-2.2-5.8Z"/></svg>
+                Написати в Telegram
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOCIALS -->
+    <section class="socials" id="community">
+      <div class="container">
+        <div class="socials-box">
+          <div>
+            <h2>Будьмо на зв'язку</h2>
+            <p>Слідкуйте за новинами, долучайтеся до дискусії та поширюйте ідею.</p>
+          </div>
+          <div class="social-links">
+            <a class="social-link" href="https://x.com/NativeUAH" target="_blank" rel="noopener noreferrer">
+              <span class="icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+              </span>
+              <span class="label">
+                X (Twitter)
+                <small>@NativeUAH</small>
+              </span>
+            </a>
+            <a class="social-link" href="https://t.me/NativeUkrainiantoken" target="_blank" rel="noopener noreferrer">
+              <span class="icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 2 2.9 9.3c-1.3.5-1.3 1.3-.2 1.6l4.9 1.5 1.9 5.8c.2.6.1.9.9.9.6 0 .9-.3 1.3-.7l2.4-2.3 4.9 3.6c.9.5 1.5.2 1.8-.8L23.7 3.5c.3-1.2-.5-1.8-1.7-1.5ZM8.5 12.1l11.3-7.1c.6-.3 1.1-.2.7.2l-9.4 8.5-.4 4.2-2.2-5.8Z"/></svg>
+              </span>
+              <span class="label">
+                Telegram
+                <small>@NativeUkrainiantoken</small>
+              </span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <div class="footer-brand">Native <span>Ukrainian</span> Token</div>
+        <p>Інструмент національної консолідації, глибокої дискусії та економічних експериментів. Створено для українців — у країні та по всьому світу.</p>
+      </div>
+      <div class="footer-right">
+        <div><a href="https://x.com/NativeUAH" target="_blank" rel="noopener noreferrer">x.com/NativeUAH</a></div>
+        <div><a href="https://t.me/NativeUkrainiantoken" target="_blank" rel="noopener noreferrer">t.me/NativeUkrainiantoken</a></div>
+        <div style="margin-top: 10px; color: #7f7a70;">&copy; 2026 Native Ukrainian Token</div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const toggle = document.getElementById('themeToggle');
+      const storageKey = 'nut-theme';
+
+      function applyTheme(theme) {
+        if (theme === 'light') {
+          root.setAttribute('data-theme', 'light');
+          toggle.setAttribute('aria-pressed', 'true');
+          toggle.setAttribute('title', 'Увімкнути темну тему');
+        } else {
+          root.removeAttribute('data-theme');
+          toggle.setAttribute('aria-pressed', 'false');
+          toggle.setAttribute('title', 'Увімкнути світлу тему');
+        }
+      }
+
+      let saved = null;
+      try { saved = localStorage.getItem(storageKey); } catch (e) {}
+      applyTheme(saved === 'light' ? 'light' : 'dark');
+
+      toggle.addEventListener('click', function () {
+        const isLight = root.getAttribute('data-theme') === 'light';
+        const next = isLight ? 'dark' : 'light';
+        applyTheme(next);
+        try { localStorage.setItem(storageKey, next); } catch (e) {}
+      });
+    })();
+  </script>
+</body>
+</html>
